@@ -25,13 +25,6 @@ public class ResourceManager : MonoBehaviour {
         }
     }
 
-    private void Update() {
-        if (Input.GetKeyDown(KeyCode.T)) {
-            ResourceTypeListSO resourceTypeList = Resources.Load<ResourceTypeListSO>(typeof(ResourceTypeListSO).Name);
-            AddResource(resourceTypeList.list[0], 2);
-        }
-    }
-
     private void TestLogResourceAmountDictionary() {
         foreach (ResourceTypeSO resourceType in resourceAmountDictionary.Keys) {
             Debug.Log(resourceType.nameString + ": " + resourceAmountDictionary[resourceType]);
@@ -46,6 +39,26 @@ public class ResourceManager : MonoBehaviour {
 
     public int GetResourceAmount(ResourceTypeSO resourceType) {
         return resourceAmountDictionary[resourceType];
+    }
+
+    public bool CanAfford(ResourceAmount[] resourceAmountArray) {
+        foreach (ResourceAmount resourceAmount in resourceAmountArray) {
+            if (GetResourceAmount(resourceAmount.resourceType) >= resourceAmount.amount) {
+                // Can afford
+            } else {
+                // Cannot afford this!
+                return false;
+            }
+        }
+
+        // Can afford all
+        return true;
+    }
+
+    public void SpendResources(ResourceAmount[] resourceAmountArray) {
+        foreach (ResourceAmount resourceAmount in resourceAmountArray) {
+            resourceAmountDictionary[resourceAmount.resourceType] -= resourceAmount.amount;
+        }
     }
 
 }
