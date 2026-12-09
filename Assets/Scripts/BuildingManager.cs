@@ -15,6 +15,7 @@ public class BuildingManager : MonoBehaviour {
         public BuildingTypeSO activeBuildingType;
     }
 
+    [SerializeField] private Building hqBuilding;
 
     private Camera mainCamera;
     private BuildingTypeListSO buildingTypeList;
@@ -104,5 +105,9 @@ public class BuildingManager : MonoBehaviour {
         return false;
     }
 
+public Building GetHQBuilding(){
+
+    return hqBuilding;
+}
 
 }
